@@ -31,7 +31,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server:4.0.0'
     implementation 'org.springframework.boot:spring-boot-starter-security:4.0.0'
     implementation 'org.modelmapper:modelmapper:3.2.6'
-    implementation 'org.springframework.boot:spring-boot-starter-kafka'
+    implementation 'org.springframework.kafka:spring-kafka:4.0.0'
     implementation 'com.mysql:mysql-connector-j:9.5.0'
     // --- Lombok ---
     compileOnly 'org.projectlombok:lombok:1.18.30'
@@ -43,24 +43,16 @@ dependencies {
     implementation 'io.jsonwebtoken:jjwt-impl:0.12.7'
     implementation 'io.jsonwebtoken:jjwt-jackson:0.12.7'
     implementation 'org.springframework.boot:spring-boot-starter:4.0.0'
-    implementation 'org.springframework.boot:spring-boot-starter-validation'
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.mockito:mockito-core:5.23.0'
-    testImplementation 'org.mockito:mockito-junit-jupiter:5.23.0'
-}
-
-test {
-    useJUnitPlatform()
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(23)
     }
 }
 
 application {
     // Define the main class for the application.
-    mainClass = 'org.example.App'
+    mainClass = 'com.package.App'
 }
